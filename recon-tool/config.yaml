@@ -1,0 +1,64 @@
+# ============================================================
+# Recon Orchestration Tool - Configuration File
+# ============================================================
+
+project:
+  name: "ReconOrchestrator"
+  version: "1.0.0"
+  author: "Security Team"
+
+paths:
+  input_dir: "./input"
+  output_dir: "./output"
+  log_dir: "./logs"
+  modules_dir: "./modules"
+  state_file: "./state.json"
+
+scope:
+  input_file: "scope.txt"
+  validated_file: "validated_scope.txt"
+
+tools:
+  # Subdomain enumeration
+  use_subfinder: true
+  use_amass: false
+  use_assetfinder: false
+
+  # DNS
+  use_dnsx: true
+
+  # Alive detection
+  use_httpx: true
+
+  # Port scanning
+  use_nmap: false      # Requires explicit authorization
+  use_masscan: false   # Requires explicit authorization
+
+  # Directory brute force
+  wordlist: "/usr/share/wordlists/dirb/common.txt"
+  use_ffuf: false
+
+timeouts:
+  http_timeout: 10
+  dns_timeout: 5
+  port_timeout: 3
+
+rate_limits:
+  requests_per_second: 50
+  concurrent_threads: 20
+
+risk_scoring:
+  critical_threshold: 9.0
+  high_threshold: 7.0
+  medium_threshold: 4.0
+  low_threshold: 1.0
+
+report:
+  generate_pdf: true
+  include_evidence: true
+  include_remediation: true
+
+safety:
+  require_confirmation: true
+  dry_run_mode: false
+  authorized_only: true
